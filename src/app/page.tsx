@@ -58,6 +58,28 @@ export default function Home() {
       });
     }, []);
 
+    const togglePancakeDivs = () => {
+      setPancakePics(!showPancakePIcs);
+    };
+    
+    useEffect(() => {
+      const elements = gsap.utils.toArray(".animate");
+
+      elements.forEach((el, i) => {
+        gsap.fromTo(
+          elements,
+          { y: 50, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 2,
+            ease: "power3.out",
+            delay: i * 0.2 
+          }
+        );
+      });
+    }, []);
+
   return (
     <div>
       <AboutMe />
