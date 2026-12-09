@@ -7,6 +7,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import { gsap } from "gsap";
 import AboutMe from "./components/aboutme";
 import Contact from "./components/contact";
+import CommitCard from "./components/footer";
+import Pancake from "./components/pancake";
 
 console.log("https://github.com/thepugmaker/website-redesign");
 
@@ -59,16 +61,18 @@ export default function Home() {
   return (
     <div>
       <AboutMe />
-      <Contact />
 
-      <div className="min-h-screen w-auto h-auto ml-2">
-          <div className="bg-white rounded-xl h-auto w-100 p-6 mt-1">
-            <h1 className="text-black font-medium font-mono mb-2">
-              Most recent commit on main:
-            </h1>
-            <span className="text-black font-medium font-mono">{commitMessage}</span>
-          </div>
-        </div>
+      <Pancake
+        title="Pancake Photos"
+        photos={[
+          { src: '/images/pancake/photo1.jpg', alt: 'Pancake1' },
+          { src: '/images/pancake/photo2.jpg', alt: 'Pancake2' },
+          { src: '/images/pancake/photo3.jpg', alt: 'Pancake3' },
+        ]}
+      />
+      <div className="mb-4"></div>
+      <CommitCard commitMessage={commitMessage} />
+      <div className="mb-18"></div>
     </div>
   );
 }
