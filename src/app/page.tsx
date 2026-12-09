@@ -57,10 +57,6 @@ export default function Home() {
         );
       });
     }, []);
-
-    const togglePancakeDivs = () => {
-      setPancakePics(!showPancakePIcs);
-    };
     
     useEffect(() => {
       const elements = gsap.utils.toArray(".animate");
