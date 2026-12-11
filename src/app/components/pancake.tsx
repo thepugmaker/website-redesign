@@ -15,7 +15,7 @@ export default function pancake({
 
   if (photos.length === 0) return null;
 
-  const current = photos[active];
+  const current = photos[active]; 
   const go = (step: number) =>
     setActive((i) => (i + step + photos.length) % photos.length);
 
